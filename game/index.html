@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Curious Cabinet - Spot the Difference</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0b1512; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: auto;
+    display: block;
+    cursor: pointer;
+    box-shadow: 0 18px 60px rgba(0,0,0,0.55);
+  }
+  #selftest { position: absolute; left: -9999px; top: 0; color: #fff; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="The Curious Cabinet: two museum cabinets side by side, click every curiosity the cat changed"></canvas>
+<div id="selftest"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
