@@ -116,6 +116,22 @@ function drawPanel(g, state, side) {
       g.fillRect(-3, -3, 6, 6); g.restore();
     }
   }
+  // bunting strung across the top of the cabinet, same on both panels
+  const flagCols = ['#e4572e', '#ffd166', '#2a9d8f', '#ef476f', '#4361ee'];
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(px + 10, py + 8);
+  g.quadraticCurveTo(px + PANEL.w / 2, py + 34, px + PANEL.w - 10, py + 8);
+  g.stroke();
+  for (let i = 0; i < 11; i++) {
+    const t = (i + 0.5) / 11;
+    const bx = px + 10 + (PANEL.w - 20) * t;
+    const by = py + 8 + Math.sin(t * Math.PI) * 15;
+    g.fillStyle = flagCols[i % flagCols.length];
+    g.beginPath();
+    g.moveTo(bx - 13, by); g.lineTo(bx + 13, by); g.lineTo(bx, by + 24);
+    g.closePath(); g.fill();
+  }
   // shelves and objects, row by row so objects sit on their plank
   for (let row = 0; row < def.rows; row++) {
     const probe = slotRect(def, px, py, PANEL.w, PANEL.h, row * def.cols);
@@ -272,6 +288,28 @@ function drawParticles(g, state) {
   g.globalAlpha = 1;
 }
 
+// The culprit, sitting between the cabinets pretending nothing happened.
+function drawCat(g, cx, cy) {
+  g.fillStyle = '#3a4149';
+  g.beginPath(); g.ellipse(cx, cy + 16, 17, 20, 0, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(cx, cy - 12, 13, 0, Math.PI * 2); g.fill();
+  g.beginPath();
+  g.moveTo(cx - 12, cy - 18); g.lineTo(cx - 13, cy - 32); g.lineTo(cx - 3, cy - 23);
+  g.moveTo(cx + 12, cy - 18); g.lineTo(cx + 13, cy - 32); g.lineTo(cx + 3, cy - 23);
+  g.closePath(); g.fill();
+  g.strokeStyle = '#3a4149'; g.lineWidth = 6; g.lineCap = 'round';
+  g.beginPath();
+  g.moveTo(cx + 14, cy + 30);
+  g.quadraticCurveTo(cx + 34, cy + 26, cx + 30, cy + 2);
+  g.stroke();
+  g.fillStyle = CREAM;
+  g.beginPath(); g.ellipse(cx, cy + 18, 8, 13, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = GOLD;
+  g.beginPath(); g.arc(cx - 5, cy - 13, 2.4, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(cx + 5, cy - 13, 2.4, 0, Math.PI * 2); g.fill();
+  g.fillRect(cx - 9, cy - 3, 18, 4);
+}
+
 export function drawPlay(g, state, now) {
   backdrop(g);
   g.save();
@@ -281,6 +319,7 @@ export function drawPlay(g, state, now) {
   }
   drawPanel(g, state, 0);
   drawPanel(g, state, 1);
+  drawCat(g, 640, 622);
   drawMarkers(g, state, now);
   g.restore();
   drawHud(g, state, now);
